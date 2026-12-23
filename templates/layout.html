@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Tracker</title>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card: #181c24;
+            --border: #2a3140;
+            --text: #f3f5f8;
+            --muted: #9aa4b2;
+            --accent: #3b82f6;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 1rem;
+            font-family: system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 720px;
+            margin-inline: auto;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 1rem;
+            font-weight: 600;
+        }
+        nav a:hover { color: var(--text); }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        input, select, button {
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 0.65rem 0.8rem;
+            background: var(--bg);
+            color: var(--text);
+        }
+        button {
+            background: var(--accent);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            min-height: 44px;
+        }
+        button.secondary {
+            background: #252b38;
+            border: 1px solid var(--border);
+        }
+        .row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .timer-display {
+            font-size: 2rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        li:last-child { border-bottom: none; }
+        a { color: #93c5fd; }
+        .muted { color: var(--muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <strong>Gym Tracker</strong>
+        <nav>
+            <a href="/">Today</a>
+            <a href="/history">History</a>
+            <a href="/progress">Progress</a>
+        </nav>
+    </header>
+    {% block content %}{% endblock %}
+</body>
+</html>
