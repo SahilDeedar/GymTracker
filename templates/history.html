@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="card">
+        <h2 style="margin-top: 0;">Workout History</h2>
+
+        {% if workouts %}
+            <ul>
+                {% for w in workouts %}
+                    <li>
+                        <div>
+                            <a href="/workout/{{ w[0] }}"><strong>{{ w[1] }}</strong></a>
+                            <div class="muted">
+                                {{ w[2] }} · {{ w[3] }} sets · {{ w[4] }} kg total volume
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <form action="/repeat_workout/{{ w[0] }}" method="post" style="margin: 0;">
+                                <button type="submit" class="secondary">Repeat</button>
+                            </form>
+                            <form action="/delete_workout/{{ w[0] }}" method="post" style="margin: 0;">
+                                <button type="submit" class="secondary">Delete</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted">No workouts logged yet. Start one on the Today tab.</p>
+        {% endif %}
+    </div>
+    <div class="card">
+        <h3 style="margin-top: 0;">Backup & Restore</h3>
+        <div class="row">
+            <a href="/export"><button type="button" class="secondary">Download JSON Backup</button></a>
+            <form action="/import" method="post" enctype="multipart/form-data" class="row" style="margin: 0;">
+                <input type="file" name="backup_file" accept=".json,application/json" required>
+                <button type="submit" class="secondary">Import JSON</button>
+            </form>
+        </div>
+    </div>
+{% endblock %}
