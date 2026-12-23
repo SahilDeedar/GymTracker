@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{%block content %}
+ <h2>Start a workout</h2>
+ <form action ="/add_workout" method = "post">
+    <input type = "text" name = "title" placeholder = "Push Day" required>
+    <input type = "date" name = "workout_date" value = "{{ today }}" required>
+    <button type="submit">Add</button>
+</form>
+
+
+<h2>Exercises</h2>
+<ul>
+    {% for exercise in exercises %}
+    <li>{{ exercise[1] }} ({{ exercise[2] }})</li>
+    {% endfor %}
+</ul>
+
+<h2>Saved Workouts</h2>
+<ul>
+    {% for workout in workouts %}
+    <li><a href="/workout/{{ workout[0] }}">{{ workout[2] }} — {{ workout[1] }}</a></li>
+    {% endfor%}
+</ul>
+
+<div class="card">
+        <h3 style="margin-top: 0;">Add Custom Exercise</h3>
+        <form action="/add_exercise" method="post" class="row">
+            <input type="text" name="name" placeholder="e.g. Weighted Dips" style="flex: 1; min-width: 180px;" required>
+            <input type="text" name="muscle_group" placeholder="Muscle group (e.g. Chest)" style="width: 180px;">
+            <button type="submit">Add</button>
+        </form>
+    </div>
+{% endblock %}
