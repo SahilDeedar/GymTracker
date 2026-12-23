@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="card">
+        <h2 style="margin-top: 0;">Exercise Progress</h2>
+
+        <form method="get" action="/progress" class="row">
+            <select name="exercise_id" onchange="this.form.submit()" style="flex: 1; min-width: 220px;">
+                {% for ex in exercises %}
+                    <option value="{{ ex[0] }}" {% if ex[0] == selected_id %}selected{% endif %}>
+                        {{ ex[1] }} ({{ ex[2] }})
+                    </option>
+                {% endfor %}
+            </select>
+            <noscript><button type="submit">View</button></noscript>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="row" style="justify-content: space-between;">
+            <div>
+                <div class="muted">Max Weight (PR)</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">{{ max_weight }} kg</div>
+            </div>
+            <div>
+                <div class="muted">Best Session Volume</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">{{ best_volume }} kg</div>
+            </div>
+            <div>
+                <div class="muted">Est. 1RM</div>
+                <div style="font-size: 1.5rem; font-weight: 700;">{{ best_e1rm }} kg</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 style="margin-top: 0;">Volume Over Time</h3>
+        {% if dates %}
+            <canvas id="volumeChart" height="160"></canvas>
+        {% else %}
+            <p class="muted">No sets logged for this exercise yet.</p>
+        {% endif %}
+    </div>
+
+    {% if dates %}
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            const labels = {{ dates | tojson }};
+            const values = {{ volumes | tojson }};
+
+            new Chart(document.getElementById("volumeChart"), {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Session Volume (kg)",
+                        data: values,
+                        borderColor: "#3b82f6",
+                        backgroundColor: "rgba(59, 130, 246, 0.2)",
+                        tension: 0.25,
+                        fill: true
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        </script>
+    {% endif %}
+{% endblock %}
